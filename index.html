@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas Anushree 🎄</title>
+
+<style>
+:root{
+  --pink:#ff9ecf;
+  --rose:#ff6fae;
+  --bg:#fff0f7;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#ffe4f2,#fff);
+  overflow-x:hidden;
+  color:#5a1a2c;
+}
+
+.container{
+  max-width:430px;
+  margin:auto;
+  padding:15px;
+}
+
+.header{
+  text-align:center;
+  padding:20px;
+}
+
+.header h1{
+  font-size:28px;
+  color:var(--rose);
+}
+
+.card{
+  background:white;
+  border-radius:25px;
+  padding:18px;
+  margin:15px 0;
+  box-shadow:0 12px 30px rgba(255,105,180,0.25);
+  text-align:center;
+}
+
+button{
+  background:linear-gradient(135deg,var(--pink),var(--rose));
+  border:none;
+  padding:12px 18px;
+  color:white;
+  font-size:15px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+input{
+  padding:10px;
+  border-radius:15px;
+  border:1px solid #ddd;
+  text-align:center;
+  width:80%;
+}
+
+.snowflake{
+  position:fixed;
+  top:-10px;
+  color:white;
+  font-size:1em;
+  animation: fall linear infinite;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+.music-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:var(--rose);
+  border-radius:50%;
+  width:55px;
+  height:55px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:22px;
+  color:white;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+
+<div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+<div class="container">
+
+  <div class="header">
+    <h1>🎄 Merry Christmas Anushree 🎄</h1>
+    <p>soft • cozy • magical ✨</p>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Guess the Emoji</h3>
+    <p id="emoji" style="font-size:40px;">🎁</p>
+    <input id="guess" placeholder="your guess">
+    <br><br>
+    <button onclick="checkEmoji()">Check</button>
+    <p id="emojiResult"></p>
+  </div>
+
+  <div class="card">
+    <h3>💖 Christmas Magic Meter</h3>
+    <button onclick="magic()">Check ✨</button>
+    <p id="magicResult" style="font-size:20px;"></p>
+  </div>
+
+  <div class="card">
+    <h3>🔮 Christmas Fortune</h3>
+    <button onclick="fortune()">Reveal 🎀</button>
+    <p id="fortuneResult"></p>
+  </div>
+
+  <div class="card">
+    <h3>💌 Just For You</h3>
+    <p>
+      May your heart feel warm like fairy lights ✨<br>
+      May your smile stay soft and real 💕<br>
+      And may life always treat you gently 🌸
+    </p>
+    <p style="font-size:13px;">— made with love 💖</p>
+  </div>
+
+</div>
+
+<script>
+// 🎵 Music
+let playing=false;
+function toggleMusic(){
+  const m=document.getElementById("music");
+  playing?m.pause():m.play();
+  playing=!playing;
+}
+
+// ❄️ Real Snowfall
+for(let i=0;i<60;i++){
+  let s=document.createElement("div");
+  s.className="snowflake";
+  s.innerHTML="❄️";
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=Math.random()*18+10+"px";
+  s.style.animationDuration=Math.random()*5+4+"s";
+  s.style.opacity=Math.random();
+  document.body.appendChild(s);
+}
+
+// 🎯 Game
+const emojis={"🎄":"tree","🎅":"santa","🎁":"gift","☃️":"snowman","🦌":"reindeer"};
+const keys=Object.keys(emojis);
+const chosen=keys[Math.floor(Math.random()*keys.length)];
+document.getElementById("emoji").innerText=chosen;
+
+function checkEmoji(){
+  let g=document.getElementById("guess").value.toLowerCase();
+  document.getElementById("emojiResult").innerText=
+    g===emojis[chosen]?"🎉 correct & cute 😍":"😆 still adorable 💖";
+}
+
+// 💖 Meter
+function magic(){
+  let p=Math.floor(Math.random()*30)+70;
+  document.getElementById("magicResult").innerText=
+    "✨ your christmas glow: "+p+"% 💗";
+}
+
+// 🔮 Fortune
+function fortune(){
+  const f=[
+    "🌸 happiness is finding you soon",
+    "✨ someone smiles because of you",
+    "🎁 a surprise awaits",
+    "💖 you are deeply appreciated",
+    "❄️ calm & peace surround you"
+  ];
+  document.getElementById("fortuneResult").innerText=
+    f[Math.floor(Math.random()*f.length)];
+}
+</script>
+
+</body>
+</html>
